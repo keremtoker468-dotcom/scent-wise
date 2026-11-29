@@ -270,7 +270,25 @@
     return { name: nameEl.textContent.trim(), brand: brandEl ? cleanBrand(brandEl.textContent) : '' };
   }
 
+  // Celebrity guide rows (.celeb-frag): compact layout, Amazon link only.
+  function addCelebRowLinks() {
+    document.querySelectorAll('.celeb-frag').forEach(function (row) {
+      if (row.querySelector('.amz-btn')) return;
+      var n = row.querySelector('.celeb-frag-name'), b = row.querySelector('.celeb-frag-brand');
+      if (!n) return;
+      var a = document.createElement('a');
+      a.href = amzLink(n.textContent.trim(), b ? cleanBrand(b.textContent) : '');
+      a.target = '_blank';
+      a.rel = 'noopener sponsored';
+      a.className = 'amz-btn frag-action-btn';
+      a.textContent = 'Shop on Amazon';
+      a.style.cssText = 'color:#b97600;background:rgba(255,153,0,.08);border-color:rgba(255,153,0,.2);white-space:nowrap';
+      row.appendChild(a);
+    });
+  }
+
   function init() {
+    addCelebRowLinks();
     var cards = document.querySelectorAll('.frag-card');
     // The Amazon link is the page's revenue; add it to every card immediately. Images and the
     // scent-profile fetches stay lazy (IntersectionObserver below).

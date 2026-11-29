@@ -51,7 +51,7 @@ function visibleWords(html) {
 
 function hasAffiliate(html) {
   return /amazon\.(com|de|fr|es|it|co\.uk|com\.be)|tag=scentwise|amzn\.to/i.test(html)
-      || (html.includes('frag-images.js') && html.includes('class="frag-card"'));
+      || (html.includes('frag-images.js') && (html.includes('class="frag-card"') || html.includes('class="celeb-frag"')));
 }
 
 function processPost(file) {
@@ -71,7 +71,9 @@ function processPost(file) {
   for (const m of ldBlocks) { const d = m[1].match(/"datePublished":\s*"(\d{4}-\d{2}-\d{2})/); if (d) { published = d[1]; break; } }
   if (!published) { const t = metaMatch[1].match(/datetime="(\d{4}-\d{2}-\d{2})"/); if (t) published = t[1]; }
   if (!published) published = git('log --diff-filter=A --format=%cs', rel).split('\n').pop() || TODAY;
-  const dirty = git('status --porcelain', rel) !== '' || html !== original;
+  // Only real edits count: `html` differs from `original` here merely because the injected
+  // partials were stripped above, which would stamp today's date on every guide on every run.
+  const dirty = git('status --porcelain', rel) !== '';
   let modified = dirty ? TODAY : (git('log -1 --format=%cs', rel) || TODAY);
   if (modified < published) modified = published;
 

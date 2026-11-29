@@ -158,6 +158,9 @@ build Amazon URLs anywhere else.
   (keyword still in their language) with the US tag, because Associates Central reports
   `scentwisede20-21` as an inactive store ID (Nov 2026) — local-store tags may not be credited.
   BE, TR, AT, CH, IE and the Nordics (except SE) are not covered and keep their local links.
+  Checked 29 Nov 2026 in Associates Central (US) → Global Earning Preferences: "10 of 10 active" (US, CA,
+  FR, DE, IT, NL, PL, ES, SE, UK). Belgium, Ireland and Turkey can only earn "via OneLink linked stores" set
+  on that page. Whether OneLink localises `/s?k=` search links is not documented by Amazon; product links are.
 - **Affiliate tags**: US `scentwise20-20`, DE `scentwisede20-21`, FR `scentwisede0e-21`,
   ES `scentwised09f-21`, IT `scentwisede09-21`, UK `scentwiseuk-21`, BE `scentwisebe-21`. The `-21`
   tags report in the EU (amazon.de) Associates account, `scentwiseuk-21` in the UK account — earnings
@@ -168,8 +171,8 @@ build Amazon URLs anywhere else.
 - **Click analytics**: `amazon.js` sends `affiliate_click` (GA4) / `Affiliate Click` (Plausible) with
   `store`, `surface`, `link_type` (`product`|`search`) and `asin` for every outbound Amazon click.
 - **Placement**: perfume cards (`pcardHTML()`), the profile sheet, AI recommendation responses (`fmt()`),
-  celebrity lists, the compare view and blog fragrance cards (`frag-images.js`, rendered for every card
-  on load; images and scent profiles stay lazy). Blog links are JS-rendered, so a static scan of the
+  celebrity lists, the compare view, blog fragrance cards (`frag-images.js`, rendered for every card
+  on load; images and scent profiles stay lazy) and the `.celeb-frag` rows of `celebrity-fragrances-guide.html`. Blog links are JS-rendered, so a static scan of the
   HTML shows none — check the rendered DOM.
 
 ## Conversion Tracking (GA4 + Google Ads)
