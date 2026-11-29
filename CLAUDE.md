@@ -160,7 +160,10 @@ build Amazon URLs anywhere else.
   BE, TR, AT, CH, IE and the Nordics (except SE) are not covered and keep their local links.
   Checked 29 Nov 2026 in Associates Central (US) → Global Earning Preferences: "10 of 10 active" (US, CA,
   FR, DE, IT, NL, PL, ES, SE, UK). Belgium, Ireland and Turkey can only earn "via OneLink linked stores" set
-  on that page. Whether OneLink localises `/s?k=` search links is not documented by Amazon; product links are.
+  on that page. Tested the same day from France: `amazon.com/s?k=…&tag=scentwise20-20` redirects to
+  `amazon.fr/s?k=…` with the US tag and Amazon's `ar_mt=SEARCH_PAGE`/`linkCode` attribution, so search
+  links are localised and credited too. The Global Earning page also flags "Action required": US + Canada
+  tax info and a payment method valid for all countries — without them international commissions are not paid.
 - **Affiliate tags**: US `scentwise20-20`, DE `scentwisede20-21`, FR `scentwisede0e-21`,
   ES `scentwised09f-21`, IT `scentwisede09-21`, UK `scentwiseuk-21`, BE `scentwisebe-21`. The `-21`
   tags report in the EU (amazon.de) Associates account, `scentwiseuk-21` in the UK account — earnings
