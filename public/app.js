@@ -563,9 +563,11 @@
     const form = $('#hero-form');
     // Hero leads with dupes (what most visitors arrive for); "Describe a mood" is the second tab.
     let heroMode = 'dupe';
+    // On phones the button leaves the field about 100-200px: anything longer is cut off.
+    const narrow = innerWidth < 520;
     const HERO = {
-      dupe: { ph: 'Baccarat Rouge 540, Aventus, Lost Cherry…', label: 'A perfume you love', go: 'Find dupes', chips: [['Baccarat Rouge 540', 'Baccarat Rouge 540 by Maison Francis Kurkdjian'], ['Creed Aventus', 'Aventus by Creed'], ['Le Labo Santal 33', 'Santal 33 by Le Labo'], ['Tom Ford Lost Cherry', 'Lost Cherry by Tom Ford']] },
-      chat: { ph: innerWidth < 520 ? 'A mood, a memory, an occasion…' : 'A warm evening in Lisbon, something I can wear to work…', label: 'Describe what you want', go: 'Find my scent', chips: [['Fresh and clean for the office', 'Fresh and clean for the office, nothing loud'], ['Something my partner will notice', 'Something my partner will notice on a date night'], ['Warm and cosy for winter', 'Warm and cosy for winter evenings']] }
+      dupe: { ph: narrow ? 'A perfume' : 'Baccarat Rouge 540, Aventus, Lost Cherry…', label: 'A perfume you love', go: 'Find dupes', chips: [['Baccarat Rouge 540', 'Baccarat Rouge 540 by Maison Francis Kurkdjian'], ['Creed Aventus', 'Aventus by Creed'], ['Le Labo Santal 33', 'Santal 33 by Le Labo'], ['Tom Ford Lost Cherry', 'Lost Cherry by Tom Ford']] },
+      chat: { ph: narrow ? 'A mood' : 'A warm evening in Lisbon, something I can wear to work…', label: 'Describe what you want', go: 'Find my scent', chips: [['Fresh and clean for the office', 'Fresh and clean for the office, nothing loud'], ['Something my partner will notice', 'Something my partner will notice on a date night'], ['Warm and cosy for winter', 'Warm and cosy for winter evenings']] }
     };
     const setHeroMode = (mode) => {
       heroMode = mode; const h = HERO[mode], q = $('#hero-q'), go = $('#hero-go'), chips = $('#hero-chips');
@@ -574,6 +576,7 @@
       if (go && go.firstChild) go.firstChild.nodeValue = h.go;
       if (chips) chips.innerHTML = h.chips.map(([label, prompt]) => `<button class="chip" type="button" data-prompt="${esc(prompt)}" data-mode="${mode}">${esc(label)}</button>`).join('');
     };
+    if (narrow && $('#hero-q')) $('#hero-q').placeholder = HERO.dupe.ph;
     $$('#hero-tabs .seg-btn').forEach((b) => b.addEventListener('click', () => setHeroMode(b.getAttribute('data-hero-mode'))));
     if (form) form.addEventListener('submit', (e) => { e.preventDefault(); const q = $('#hero-q').value.trim(); track('hero_search', { mode: heroMode, source: 'form' }); openAdvisor(heroMode, q); });
     const chipBox = $('#hero-chips');

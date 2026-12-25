@@ -38,6 +38,24 @@ test.describe('Home page', () => {
     await expect(page.locator('#hero-q')).not.toHaveAttribute('placeholder', /Baccarat/);
   });
 
+  test('hero placeholder fits the field on phones', async ({ page }) => {
+    await mockAPIs(page);
+    for (const width of [320, 360, 390, 430]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/');
+      await page.evaluate(() => document.fonts.ready);
+      for (const mode of ['dupe', 'chat']) {
+        await page.locator(`[data-hero-mode="${mode}"]`).click();
+        const spare = await page.locator('#hero-q').evaluate((el) => {
+          const s = getComputedStyle(el), c = document.createElement('canvas').getContext('2d');
+          c.font = s.font;
+          return el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) - c.measureText(el.placeholder).width;
+        });
+        expect(spare, `${mode} at ${width}px`).toBeGreaterThanOrEqual(0);
+      }
+    }
+  });
+
   test('free allowance is described in one sentence', async ({ page }) => {
     await mockAPIs(page);
     await page.goto('/');
