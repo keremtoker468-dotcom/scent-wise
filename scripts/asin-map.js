@@ -62,6 +62,9 @@ function candidates() {
     const re = /<div class="frag-name">([\s\S]*?)<\/div>\s*(?:<div class="frag-brand">([\s\S]*?)<\/div>)?/g;
     let m;
     while ((m = re.exec(html))) add(strip(m[1]), m[2] ? cleanBrand(strip(m[2])) : '', 'blog');
+    // celebrity-fragrances-guide.html rows: .celeb-frag-name + .celeb-frag-brand
+    const celebRe = /<div class="celeb-frag-name">([\s\S]*?)<\/div>\s*(?:<div class="celeb-frag-brand">([\s\S]*?)<\/div>)?/g;
+    while ((m = celebRe.exec(html))) add(strip(m[1]), m[2] ? cleanBrand(strip(m[2])) : '', 'blog');
   }
   return out;
 }

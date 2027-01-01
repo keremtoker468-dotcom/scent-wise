@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<link rel="preload" href="/amazon.js?v=9" as="script">
-<link rel="preload" href="/app.js?v=14" as="script">
+<link rel="preload" href="/amazon.js?v=10" as="script">
+<link rel="preload" href="/app.js?v=15" as="script">
 <!-- perfumes.js / perfumes-rich.js are ~3MB combined. We load them lazily
      on first navigation to explore/chat/celeb (see loadDB in app.js) so
      TikTok bounce visitors don't pay the bandwidth + main-thread cost. -->
@@ -121,6 +121,7 @@
           <button class="seg-btn is-on" type="button" role="tab" aria-selected="true" data-hero-mode="dupe">Find it for less</button>
           <button class="seg-btn" type="button" role="tab" aria-selected="false" data-hero-mode="chat">Describe a mood</button>
         </div>
+        <p class="eyebrow">AI perfume finder · 65,000+ fragrances</p>
         <h2 class="t-display">Smell like a $300 perfume. Pay $45.</h2>
         <p class="lead" id="hero-lead">Name the fragrance you love. ScentWise compares it note by note against 65,000+ perfumes and tells you what you keep and what you give up.</p>
         <form class="field lg" id="hero-form" autocomplete="off">
@@ -139,8 +140,8 @@
 
     <div class="wrap section-b">
       <div class="stack" style="gap:12px;max-width:720px;margin-bottom:40px">
-        <h2 class="t-2">Seven ways to find it.</h2>
-        <p class="muted">Start from whatever you already know: a memory, a photo, a playlist, a name.</p>
+        <h2 class="t-2">An AI fragrance finder with seven ways in.</h2>
+        <p class="muted">Start from whatever you already know: a memory, a photo, a playlist, a name. The AI fragrance advisor turns it into personal perfume recommendations, explains which notes fit, and lets you refine the picks in a chat.</p>
       </div>
       <div class="grid grid-4" id="mode-tiles">
         <button class="tile wide" type="button" data-mode="chat">
@@ -252,11 +253,26 @@
         <a class="card" href="/blog/celebrity-fragrances-guide.html" style="padding:24px;display:flex;flex-direction:column;gap:8px;color:inherit"><span class="t-foot muted-2">Celebrities</span><span class="t-head">What the famous actually wear</span></a>
         <a class="card" href="/blog/fragrance-layering-guide.html" style="padding:24px;display:flex;flex-direction:column;gap:8px;color:inherit"><span class="t-foot muted-2">How to</span><span class="t-head">Layering, done properly</span></a>
       </div>
+      <div class="stack" style="gap:12px;margin-top:32px" id="dupe-guides">
+        <h3 class="t-head">Dupe guides</h3>
+        <div class="chips">
+          <a class="chip" href="/blog/dior-sauvage-dupes.html">Dior Sauvage dupes</a>
+          <a class="chip" href="/blog/baccarat-rouge-540-dupes.html">Baccarat Rouge 540 dupes</a>
+          <a class="chip" href="/blog/creed-aventus-dupes.html">Creed Aventus dupes</a>
+          <a class="chip" href="/blog/ysl-libre-dupes.html">YSL Libre dupes</a>
+          <a class="chip" href="/blog/tom-ford-lost-cherry-dupes.html">Tom Ford Lost Cherry dupes</a>
+          <a class="chip" href="/blog/le-labo-santal-33-dupes.html">Le Labo Santal 33 dupes</a>
+        </div>
+      </div>
     </div>
 
     <div class="wrap section-b" id="faq">
       <h2 class="t-3" style="margin-bottom:24px">Questions</h2>
-      <div class="grid grid-2" id="faq-list" style="gap:8px 24px;align-items:start"><details class="card" style="padding:0"><summary style="padding:18px 20px;cursor:pointer;font-weight:600;font-size:15px;line-height:1.4">Is ScentWise free?</summary><div style="padding:0 20px 18px;font-size:15px;line-height:1.5;color:var(--fg2)">Browsing all 65,000+ fragrances is free. You get 3 AI searches free: the first needs no sign-up, the next two your email. After that, lifetime access is $10 once: 500 searches every month, with no subscription and no renewal.</div></details>
+      <div class="grid grid-2" id="faq-list" style="gap:8px 24px;align-items:start"><details class="card" style="padding:0"><summary style="padding:18px 20px;cursor:pointer;font-weight:600;font-size:15px;line-height:1.4">Is there an AI that recommends perfumes?</summary><div style="padding:0 20px 18px;font-size:15px;line-height:1.5;color:var(--fg2)">Yes. ScentWise is an AI perfume finder built for this. Tell it a mood, an occasion or a fragrance you already like, and it suggests perfumes that fit, with the notes behind each pick. It uses Google Gemini together with a library of 65,000+ fragrances.</div></details>
+<details class="card" style="padding:0"><summary style="padding:18px 20px;cursor:pointer;font-weight:600;font-size:15px;line-height:1.4">How does the AI fragrance finder work?</summary><div style="padding:0 20px 18px;font-size:15px;line-height:1.5;color:var(--fg2)">You choose how to start: chat, a perfume you love, a photo, your zodiac sign, music, personal style or a celebrity. ScentWise compares what you give it with the notes and accords in its library, and the AI explains its picks. You can then ask for something fresher, cheaper or longer lasting.</div></details>
+<details class="card" style="padding:0"><summary style="padding:18px 20px;cursor:pointer;font-weight:600;font-size:15px;line-height:1.4">How is this different from asking ChatGPT for a perfume?</summary><div style="padding:0 20px 18px;font-size:15px;line-height:1.5;color:var(--fg2)">A general chatbot answers from memory. ScentWise gives the AI notes and accords from its own fragrance library, and labels any dupe pick that is not in it. It can still be wrong, so check the notes before you buy.</div></details>
+<details class="card" style="padding:0"><summary style="padding:18px 20px;cursor:pointer;font-weight:600;font-size:15px;line-height:1.4">Can AI find a perfume from a photo or my style?</summary><div style="padding:0 20px 18px;font-size:15px;line-height:1.5;color:var(--fg2)">Yes. Upload a photo of an outfit or a place and the AI reads its colours and mood, then suggests fragrances that suit it. You can also start from your style, music taste or zodiac sign.</div></details>
+<details class="card" style="padding:0"><summary style="padding:18px 20px;cursor:pointer;font-weight:600;font-size:15px;line-height:1.4">Is ScentWise free?</summary><div style="padding:0 20px 18px;font-size:15px;line-height:1.5;color:var(--fg2)">Browsing all 65,000+ fragrances is free. You get 3 AI searches free: the first needs no sign-up, the next two your email. After that, lifetime access is $10 once: 500 searches every month, with no subscription and no renewal.</div></details>
 <details class="card" style="padding:0"><summary style="padding:18px 20px;cursor:pointer;font-weight:600;font-size:15px;line-height:1.4">How is the match worked out?</summary><div style="padding:0 20px 18px;font-size:15px;line-height:1.5;color:var(--fg2)">The match bar compares the two perfumes in our database: how many accords and notes they share. The AI then writes what stays the same and what you give up. A dupe is never identical, so try a sample before buying a full bottle.</div></details>
 <details class="card" style="padding:0"><summary style="padding:18px 20px;cursor:pointer;font-weight:600;font-size:15px;line-height:1.4">Where do the Shop links go, and how does ScentWise make money?</summary><div style="padding:0 20px 18px;font-size:15px;line-height:1.5;color:var(--fg2)">Shop links go to Amazon in your country, to the exact product where we know it. ScentWise earns a small commission on qualifying purchases; you pay the same price. Lifetime access is the other source of income.</div></details>
 <details class="card" style="padding:0"><summary style="padding:18px 20px;cursor:pointer;font-weight:600;font-size:15px;line-height:1.4">Can the AI be wrong?</summary><div style="padding:0 20px 18px;font-size:15px;line-height:1.5;color:var(--fg2)">Yes. Picks are generated by AI from the ScentWise library, and a perfume can wear differently on your skin. Picks that are not in our library are labelled, and prices are typical retail that changes, so check the store before you buy.</div></details>
@@ -418,7 +434,7 @@
 {"@context":"https://schema.org","@type":"WebSite","@id":"https://scent-wise.com/#website","name":"ScentWise","url":"https://scent-wise.com","description":"AI-powered fragrance advisor with 65,000+ perfumes","publisher":{"@id":"https://scent-wise.com/#organization"},"inLanguage":"en-US","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://scent-wise.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":["WebApplication","SoftwareApplication"],"@id":"https://scent-wise.com/#app","name":"ScentWise","alternateName":["ScentWise AI","ScentWise Perfume Advisor","ScentWise AI Fragrance Finder"],"description":"AI perfume advisor — 65,000+ fragrances, 7 AI discovery modes (chat, dupe finder, photo style scan, zodiac match, music-to-fragrance, style match, celebrity collections). Free to try.","url":"https://scent-wise.com","image":"https://scent-wise.com/og-image.png","applicationCategory":"LifestyleApplication","applicationSubCategory":"AI Perfume Recommendation App","operatingSystem":"Web, iOS, Android (PWA)","browserRequirements":"Requires JavaScript","provider":{"@id":"https://scent-wise.com/#organization"},"offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free Tier","description":"1 free AI recommendation up front, plus 2 more after sharing your email — no account required","availability":"https://schema.org/InStock"},{"@type":"Offer","price":"10.00","priceCurrency":"USD","name":"Premium (One-Time)","description":"One-time purchase for lifetime Premium access with 500 AI queries per month","availability":"https://schema.org/InStock","priceValidUntil":"2026-12-31","url":"https://scent-wise.com/"}],"featureList":["AI Fragrance Advisor Chat","Fragrance Dupe Finder","Style-based Scent Matching","Zodiac Fragrance Matching","Music-to-Fragrance Matching","Photo Style Scan AI","Celebrity Fragrance Database (101 celebrities)","65,000+ Perfume Database with Notes and Ratings"],"keywords":"AI perfume advisor, AI fragrance recommendations, AI perfume app, perfume dupe finder, personalized perfume recommendations, fragrance from photo, zodiac perfume, celebrity fragrances"}
+{"@context":"https://schema.org","@type":["WebApplication","SoftwareApplication"],"@id":"https://scent-wise.com/#app","name":"ScentWise","alternateName":["ScentWise AI","ScentWise Perfume Advisor","ScentWise AI Fragrance Finder"],"description":"AI perfume advisor — 65,000+ fragrances, 7 AI discovery modes (chat, dupe finder, photo style scan, zodiac match, music-to-fragrance, style match, celebrity collections). Free to try.","url":"https://scent-wise.com","image":"https://scent-wise.com/og-image.png","applicationCategory":"LifestyleApplication","applicationSubCategory":"AI Perfume Recommendation App","operatingSystem":"Web, iOS, Android (PWA)","browserRequirements":"Requires JavaScript","provider":{"@id":"https://scent-wise.com/#organization"},"offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free Tier","description":"1 free AI recommendation up front, plus 2 more after sharing your email — no account required","availability":"https://schema.org/InStock"},{"@type":"Offer","price":"10.00","priceCurrency":"USD","name":"Premium (One-Time)","description":"One-time purchase for lifetime Premium access with 500 AI queries per month","availability":"https://schema.org/InStock","priceValidUntil":"2027-12-31","url":"https://scent-wise.com/"}],"featureList":["AI Fragrance Advisor Chat","Fragrance Dupe Finder","Style-based Scent Matching","Zodiac Fragrance Matching","Music-to-Fragrance Matching","Photo Style Scan AI","Celebrity Fragrance Database (101 celebrities)","65,000+ Perfume Database with Notes and Ratings"],"keywords":"AI perfume advisor, AI fragrance recommendations, AI perfume app, perfume dupe finder, personalized perfume recommendations, fragrance from photo, zodiac perfume, celebrity fragrances"}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","@id":"https://scent-wise.com/advisor#webpage","url":"https://scent-wise.com/advisor","name":"AI Fragrance Advisor — ScentWise","description":"Find a cheaper perfume that smells like the one you love, or describe a mood, a photo, a song or a style and get fragrance picks with prices. Three free searches.","isPartOf":{"@id":"https://scent-wise.com/#website"},"inLanguage":"en"}
@@ -428,8 +444,8 @@
 </script>
 
 <script defer data-domain="scent-wise.com" src="https://plausible.io/js/script.js"></script>
-<script src="/amazon.js?v=9" defer></script>
-<script src="/app.js?v=14" defer></script>
+<script src="/amazon.js?v=10" defer></script>
+<script src="/app.js?v=15" defer></script>
 <!-- Cookie consent: Google Analytics and AdSense load only after the matching
      consent (see /consent.js); nothing is sent to Google before a choice. -->
 <script>

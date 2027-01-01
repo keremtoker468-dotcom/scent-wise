@@ -1,4 +1,4 @@
-const CACHE = 'sw-v29';
+const CACHE = 'sw-v30';
 const SHELL = [
   '/',
   '/amazon.js',

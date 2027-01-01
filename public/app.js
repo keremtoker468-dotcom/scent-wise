@@ -471,7 +471,7 @@
   }
 
   // ───────────────────────── router ─────────────────────────
-  const VIEWS = { home: 'ScentWise — Perfume Dupes, Matched Note by Note | AI Fragrance Advisor', explore: 'Explore 65,000+ Fragrances — ScentWise', advisor: 'AI Fragrance Advisor — ScentWise', celebs: 'Celebrity Fragrances — ScentWise', account: 'Your Account — ScentWise' };
+  const VIEWS = { home: 'AI Perfume Finder & Fragrance Advisor | ScentWise', explore: 'Explore 65,000+ Fragrances — ScentWise', advisor: 'AI Fragrance Advisor — ScentWise', celebs: 'Celebrity Fragrances — ScentWise', account: 'Your Account — ScentWise' };
   const PATHS = { '/': 'home', '/index.html': 'home', '/explore': 'explore', '/advisor': 'advisor', '/celebrities': 'celebs', '/account': 'account', '/pricing': 'home', '/how-it-works': 'home', '/profile': 'account', '/profile.html': 'account' };
   const VIEW_PATH = { home: '/', explore: '/explore', advisor: '/advisor', celebs: '/celebrities', account: '/account' };
   const MODE_IDS = ['chat', 'dupe', 'photo', 'zodiac', 'music', 'style', 'celeb'];

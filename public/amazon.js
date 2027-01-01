@@ -135,6 +135,7 @@
     "amber oud gold edition|al haramain perfumes": {"us":"B08176Y3T1"},
     "ameer al oudh|lattafa perfumes": {"us":"B09JZFZ4BW"},
     "amiri|arabian oud": {"us":"B09VTHFMQ9"},
+    "angels' share|kilian": {"us":"B0DK8XPWT4"},
     "angel|mugler": {"us":"B00A3TALAM"},
     "ani|nishane": {"us":"B07TS81MVH"},
     "aqva pour homme|bvlgari": {"us":"B000C1UBFQ"},
@@ -167,6 +168,7 @@
     "chrome|azzaro": {"us":"B00017XGDU"},
     "ck one|calvin klein": {"us":"B000E7WFX4"},
     "cloud|ariana grande": {"us":"B07JPZ95ZP"},
+    "club de nuit intense man edp|armaf": {"us":"B084D1N7JJ"},
     "club de nuit intense man|armaf": {"us":"B07NPLPWJH"},
     "coach for men|coach": {"us":"B074N2Y15P"},
     "cocktail intense|fragrance world": {"us":"B0BM4RMNDX"},
@@ -222,6 +224,7 @@
     "guess seductive homme blue|guess": {"us":"B0097EAW30"},
     "guilty pour homme|gucci": {"us":"B00D58PEE6"},
     "h24 hermès|hermes": {"us":"B0BCL19ZDP"},
+    "habit rouge|guerlain": {"us":"B0BVDM2J8C"},
     "hacivat|nishane": {"us":"B0CTD4NRC4"},
     "hawas for him|rasasi": {"us":"B01LDT51ZU"},
     "hawas|rasasi": {"us":"B01LDT51ZU"},
@@ -231,6 +234,7 @@
     "infusion d'iris|prada": {"us":"B001FWXHK2"},
     "initio oud for greatness|initio": {"us":"B095CWW4MN"},
     "instant crush|mancera": {"us":"B081TLV7S4"},
+    "insurrection ii pure|reyane tradition": {"us":"B01M9CHHQB"},
     "intense cafe|montale": {"us":"B013V7HC72"},
     "interlude man|amouage": {"us":"B0BYTJ68R2"},
     "invictus|paco rabanne": {"us":"B00DAUYQX4"},
@@ -242,6 +246,7 @@
     "jubilation xxv|amouage": {"us":"B0BTVPVTFV"},
     "j’adore|dior": {"us":"B009S3UP3W"},
     "k by dolce & gabbana dolce&gabbana|dolce gabbana": {"us":"B07RYWR3LW"},
+    "kai|kai": {"us":"B000OD5V8E"},
     "kayali vanilla 28|kayali": {"us":"B07KVLFHFS"},
     "khamrah|lattafa perfumes": {"us":"B0B92Y18GT"},
     "l'aventure|al haramain perfumes": {"us":"B01F9OUNYE"},
@@ -268,14 +273,17 @@
     "light blue dolce&gabbana|dolce gabbana": {"us":"B0F6NS2R28"},
     "light blue|dolce & gabbana": {"us":"B0F6NS2R28"},
     "lira|xerjoff": {"us":"B075JMM8TR"},
+    "love don't be shy|kilian": {"us":"B0875THWVL"},
     "love, don't be shy|kilian": {"us":"B0875THWVL"},
     "luna rossa carbon|prada": {"us":"B0755RG3HC"},
     "luna rossa ocean|prada": {"us":"B09FVY4T7M"},
+    "l’homme ideal|guerlain": {"us":"B01KLMKHTU"},
     "maison alhambra philos rosso|maison alhambra": {"us":"B09MYFYMXP"},
     "man wood essence|bvlgari": {"us":"B07DG3C7BQ"},
     "mediterranean honeysuckle|aerin": {"us":"B00TUPEW3W"},
     "missing person|phlur": {"us":"B0F486953N"},
     "molecule 01|escentric molecules": {"us":"B01FRH5EFQ"},
+    "mon guerlain|guerlain": {"us":"B01N6XHMNE"},
     "mon paris|ysl": {"us":"B01H2D7G72"},
     "mon paris|yves saint laurent": {"us":"B01H2D7G72"},
     "my way|giorgio armani": {"us":"B08DH7CVCR"},
@@ -287,6 +295,7 @@
     "nautica voyage|nautica": {"us":"B003HHWHUE"},
     "nomade|chloe": {"us":"B079ZQ2Q9Z"},
     "not a perfume|juliette has a gun": {"us":"B0130MFX74"},
+    "odyssey mandarin sky|armaf": {"us":"B0C3G9J5Q8"},
     "olympéa|paco rabanne": {"us":"B0100LCJDE"},
     "omnia crystalline|bvlgari": {"us":"B0DMFW8TKN"},
     "opium|ysl": {"us":"B004XWJ3G8"},
@@ -318,6 +327,7 @@
     "sauvage elixir|dior": {"us":"B00HBYJEGO"},
     "scandal|jean paul gaultier": {"us":"B0748GD9DD"},
     "shaghaf oud|swiss arabian": {"us":"B076CSFM9C"},
+    "shalimar|guerlain": {"us":"B004AZKLGE"},
     "side effect|initio parfums prives": {"us":"B0F67995LY"},
     "silver mountain water|creed": {"us":"B074JSGXWT"},
     "si|giorgio armani": {"us":"B00G3C2FOI"},
@@ -350,6 +360,7 @@
     "versace pour femme dylan blue|versace": {"us":"B077J2SG3B"},
     "versace pour homme dylan blue|versace": {"us":"B01JG5V0E4"},
     "versace pour homme|versace": {"us":"B01F2LB2GM"},
+    "vetiver|guerlain": {"us":"B0B1J3LX7X"},
     "viking|creed": {"us":"B07HFN15YH"},
     "viva la juicy|juicy couture": {"us":"B00DW10WMK"},
     "voce viva|valentino": {"us":"B00H1FB0OW"},
@@ -398,7 +409,9 @@
     var asin = asinFor(name, brand, store);
     var kwStore = store; // search keyword stays in the visitor's language
     if (!asin && store.code !== 'us' && inOneLinkCountry(store)) {
-      // Everything for a OneLink country goes through amazon.com + the US tag, search links too:
+      // Everything for a OneLink country goes through amazon.com + the US tag, search links too
+      // (verified Nov 2026: a French visitor's amazon.com/s?k= click lands on amazon.fr/s?k= with
+      // the US tag and Global Earning attribution):
       // Associates Central reports scentwisede20-21 as an inactive store ID, so local-store links
       // risk earning nothing, while OneLink credits the US tag in the visitor's own store.
       asin = asinFor(name, brand, STORES.us);

@@ -123,7 +123,7 @@ Required in Vercel dashboard:
 - **Auth model**: Three tiers — `owner` (HMAC token rotating weekly), `premium` (one-time purchase; access cookie signed with HMAC), `free` (up to 3 trial queries tracked by device ID + IP via Redis + in-memory + cookie). Query 1 is a full response; queries 2-3 require email capture (stored in Redis + `sw_email` HMAC cookie) — otherwise the client only shows the first two picks and blurs the rest.
 - **Security**: CSRF via Origin/Referer validation, rate limiting per IP, timing-safe comparisons for all token verification, input validation on all endpoints.
 - **Usage limits**: Premium users get 500 queries/month, counted in Redis (`sw_usage:{custId}:{month}`, seeded once from the `sw_usage` cookie, which is now only the Redis-down fallback). Free users get up to 3 trial queries (device + IP-tracked via Redis to prevent incognito bypass; IPv6 is counted per /64 via `ipBucket`). Every counter is **reserved before** the Gemini call (`redisReserve`) and released on failure (`redisRelease` in the handler's `finally`), so parallel requests cannot slip past the cap. Pre-email queries after #1 return `teaser`: the server cuts picks 3+ out of `result`, parks them in Redis (`sw_teaser:{id}`, 24h, bound to the device) and returns `teaserId` + `hiddenPicks`; the client shows blurred stand-ins and, after the email gate, fetches them with `POST /api/recommend {action:'reveal', teaserIds}`. Free scent profiles are keyed `dev:{deviceId}`, not by IP.
-- **Service Worker**: Network-first for HTML, stale-while-revalidate for assets, network-only for API calls. Cache version is `sw-v29`; bump it when a precached shell/DB file changes.
+- **Service Worker**: Network-first for HTML, stale-while-revalidate for assets, network-only for API calls. Cache version is `sw-v30`; bump it when a precached shell/DB file changes.
 
 ## Amazon Affiliate Integration
 
@@ -158,6 +158,12 @@ build Amazon URLs anywhere else.
   (keyword still in their language) with the US tag, because Associates Central reports
   `scentwisede20-21` as an inactive store ID (Nov 2026) — local-store tags may not be credited.
   BE, TR, AT, CH, IE and the Nordics (except SE) are not covered and keep their local links.
+  Checked 29 Nov 2026 in Associates Central (US) → Global Earning Preferences: "10 of 10 active" (US, CA,
+  FR, DE, IT, NL, PL, ES, SE, UK). Belgium, Ireland and Turkey can only earn "via OneLink linked stores" set
+  on that page. Tested the same day from France: `amazon.com/s?k=…&tag=scentwise20-20` redirects to
+  `amazon.fr/s?k=…` with the US tag and Amazon's `ar_mt=SEARCH_PAGE`/`linkCode` attribution, so search
+  links are localised and credited too. Tax info (US, Canada) and the payment method (one bank account for
+  all 10 countries) were already complete; the "Action required" box on the Global Earning info page is generic.
 - **Affiliate tags**: US `scentwise20-20`, DE `scentwisede20-21`, FR `scentwisede0e-21`,
   ES `scentwised09f-21`, IT `scentwisede09-21`, UK `scentwiseuk-21`, BE `scentwisebe-21`. The `-21`
   tags report in the EU (amazon.de) Associates account, `scentwiseuk-21` in the UK account — earnings
@@ -168,8 +174,8 @@ build Amazon URLs anywhere else.
 - **Click analytics**: `amazon.js` sends `affiliate_click` (GA4) / `Affiliate Click` (Plausible) with
   `store`, `surface`, `link_type` (`product`|`search`) and `asin` for every outbound Amazon click.
 - **Placement**: perfume cards (`pcardHTML()`), the profile sheet, AI recommendation responses (`fmt()`),
-  celebrity lists, the compare view and blog fragrance cards (`frag-images.js`, rendered for every card
-  on load; images and scent profiles stay lazy). Blog links are JS-rendered, so a static scan of the
+  celebrity lists, the compare view, blog fragrance cards (`frag-images.js`, rendered for every card
+  on load; images and scent profiles stay lazy) and the `.celeb-frag` rows of `celebrity-fragrances-guide.html`. Blog links are JS-rendered, so a static scan of the
   HTML shows none — check the rendered DOM.
 
 ## Conversion Tracking (GA4 + Google Ads)
