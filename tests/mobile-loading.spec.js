@@ -11,11 +11,11 @@ test.describe('Home page', () => {
     await expect(page.locator('#hero-q')).toBeVisible();
   });
 
-  test('one h1, dupe-first title and home canonical', async ({ page }) => {
+  test('one h1, AI-finder title and home canonical', async ({ page }) => {
     await mockAPIs(page);
     await page.goto('/');
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page).toHaveTitle(/Perfume Dupes/);
+    await expect(page).toHaveTitle(/AI Perfume Finder/);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://scent-wise.com/');
   });
 
